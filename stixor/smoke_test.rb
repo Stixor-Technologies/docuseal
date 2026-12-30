@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 # End-to-end check of the built image: two signers in order plus a view-only copy, from sending to the signed copy.
-# Run inside a fresh container with `rails runner --skip-executor`. Emails are captured, never sent, and saved to PREVIEW_DIR.
+# Run inside a fresh container with `rails runner --skip-executor`.
+# Emails are captured, never sent, and saved to PREVIEW_DIR.
 
 require 'sidekiq/testing'
 
@@ -117,7 +118,8 @@ save_preview('3-signed-copy', copies.first)
 end
 
 completed = mails.find { |m| m.subject == 'Completed: Schedule RS-000 (Test & Co)' }
-check('completed notice does not list the viewer as a signer', completed.html_part.decoded.exclude?('viewer@example.com'))
+check('completed notice does not list the viewer as a signer',
+      completed.html_part.decoded.exclude?('viewer@example.com'))
 
 template.update!(preferences: { 'request_email_subject' => 'Custom subject',
                                 'request_email_body' => "Dear client,\n\n[Open it]({submitter.link})\n\nRegards" })
