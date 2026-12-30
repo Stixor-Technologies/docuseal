@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # End-to-end check of the built image: two signers in order plus a view-only copy, from sending to the signed copy.
-# Run inside a fresh container with `rails runner`. Emails are captured, never sent, and saved to PREVIEW_DIR.
+# Run inside a fresh container with `rails runner --skip-executor`. Emails are captured, never sent, and saved to PREVIEW_DIR.
 
 require 'sidekiq/testing'
 
@@ -78,8 +78,8 @@ check('subject names the document', mails.last.subject == 'Signature requested: 
 check('request names the sender', Nokogiri::HTML(html).text.include?("Sam O'Neil at Example Technologies"))
 
 def sign(app, submitter, field)
-  link = Nokogiri::HTML((ActionMailer::Base.deliveries.find { |m| m.to == [submitter.email] }.html_part).decoded)
-                 .css('a').find { |a| a.text == 'Review and sign' }['href']
+  mail = ActionMailer::Base.deliveries.find { |m| m.to == [submitter.email] }
+  link = Nokogiri::HTML(mail.html_part.decoded).css('a').find { |a| a.text == 'Review and sign' }['href']
   app.get URI.parse(link).request_uri
   app.follow_redirect! while app.response.redirect?
   check("#{submitter.email}: signing page opens from the button", app.response.status == 200)
@@ -112,13 +112,13 @@ save_preview('3-signed-copy', copies.first)
  ['5-verification-code', -> { SubmitterMailer.otp_verification_email(second) }],
  ['6-account-invitation', -> { UserMailer.invitation_email(user) }],
  ['7-reset-password', -> { Devise::Mailer.reset_password_instructions(user, 'token') }]].each do |name, build|
-  build.call.deliver_now
+  Rails.application.executor.wrap { build.call.deliver_now }
   save_preview(name, mails.last)
 end
 
 template.update!(preferences: { 'request_email_subject' => 'Custom subject',
                                 'request_email_body' => "Dear client,\n\n[Open it]({submitter.link})\n\nRegards" })
-SubmitterMailer.invitation_email(submission.submitters.find_by(uuid: signers[0]['uuid'])).deliver_now
+Rails.application.executor.wrap { SubmitterMailer.invitation_email(first.reload).deliver_now }
 html = save_preview('8-custom-wording', mails.last)
 check('wording set on a template still wins', mails.last.subject == 'Custom subject' && html.include?('Dear client'))
 

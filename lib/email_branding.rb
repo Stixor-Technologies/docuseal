@@ -95,7 +95,7 @@ module EmailBranding
     <<~HTML.squish
       <table #{TABLE_ATTRIBUTES} width="100%" style="margin:0 0 20px;"><tr>
       <td style="background-color:#{IVORY};border-radius:6px;padding:16px 18px;">#{label}
-      <p style="margin:0;font-size:16px;line-height:23px;font-weight:bold;">#{node.inner_html(encoding: 'UTF-8')}</p>
+      <p style="margin:0;font-size:16px;line-height:23px;"><b>#{node.inner_html(encoding: 'UTF-8')}</b></p>
       </td></tr></table>
     HTML
   end
