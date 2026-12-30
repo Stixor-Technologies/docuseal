@@ -127,4 +127,8 @@ Rails.application.executor.wrap { SubmitterMailer.invitation_email(first.reload)
 html = save_preview('8-custom-wording', mails.last)
 check('wording set on a template still wins', mails.last.subject == 'Custom subject' && html.include?('Dear client'))
 
+template.update!(name: 'Example_Client_Master_Staff_Augmentation_Schedule_Form_With_A_Long_Name', preferences: {})
+Rails.application.executor.wrap { SubmitterMailer.invitation_email(Submitter.find(first.id)).deliver_now }
+save_preview('9-long-name', mails.last)
+
 puts 'All checks passed.'

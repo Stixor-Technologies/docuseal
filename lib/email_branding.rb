@@ -6,7 +6,9 @@
 # branded design: a line holding only a link becomes a button, a line holding only bold text becomes a box,
 # and a line holding only italic text becomes a small note.
 module EmailBranding
-  LOGO_PATH = '/stixor/email-logo.png'
+  # The logo has its own light background, so it stays readable in dark mode. Raise the number when the image
+  # changes, because email apps keep old images.
+  LOGO_PATH = '/stixor/email-logo.png?v=2'
   WEBSITE_URL = ENV.fetch('EMAIL_WEBSITE_URL', 'https://stixor.com')
   SOURCE_CODE_URL = ENV.fetch('SOURCE_CODE_URL', 'https://github.com/Stixor-Technologies/docuseal/tree/stixor')
 
@@ -14,7 +16,7 @@ module EmailBranding
   SLATE = '#475569'
   IVORY = '#F5F5F3'
 
-  TEXT_STYLE = 'margin:0 0 20px;font-size:16px;line-height:25px;'
+  TEXT_STYLE = 'margin:0 0 20px;font-size:16px;line-height:25px;overflow-wrap:anywhere;word-break:break-word;'
   NOTE_STYLE = "margin:0 0 20px;font-size:14px;line-height:22px;color:#{SLATE};".freeze
   LINK_STYLE = "color:#{CHARCOAL};text-decoration:underline;word-break:break-word;".freeze
   BUTTON_STYLE = 'display:inline-block;padding:15px 30px;font-size:16px;line-height:20px;font-weight:bold;' \
@@ -95,7 +97,8 @@ module EmailBranding
     <<~HTML.squish
       <table #{TABLE_ATTRIBUTES} width="100%" style="margin:0 0 20px;"><tr>
       <td style="background-color:#{IVORY};border-radius:6px;padding:16px 18px;">#{label}
-      <p style="margin:0;font-size:16px;line-height:23px;"><b>#{node.inner_html(encoding: 'UTF-8')}</b></p>
+      <p style="margin:0;font-size:16px;line-height:23px;overflow-wrap:anywhere;word-break:break-word;">
+      <b>#{node.inner_html(encoding: 'UTF-8')}</b></p>
       </td></tr></table>
     HTML
   end
