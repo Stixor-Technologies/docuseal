@@ -65,18 +65,18 @@ jobs:
           docker cp spec/fixtures/sample-image.png docuseal:/tmp/sample.png
           docker exec docuseal chmod 644 /tmp/smoke_test.rb /tmp/sample.pdf /tmp/sample.png
           docker exec -e SAMPLE_PDF=/tmp/sample.pdf -e SAMPLE_PNG=/tmp/sample.png docuseal /app/bin/rails runner --skip-executor /tmp/smoke_test.rb
-          docker exec docuseal wget -q -O /dev/null http://127.0.0.1:3000/stixor/email-logo.png
+          docker exec docuseal wget -q -O /dev/null http://127.0.0.1:3000/stixor/email-header.png
 
       - name: Picture the emails
         if: always()
         run: |
           docker cp docuseal:/tmp/previews previews || exit 0
-          cp public/stixor/email-logo.png previews/logo.png
+          cp public/stixor/email-header.png previews/header.png
           for f in previews/*.html previews/*.txt; do
             echo "::group::$f"; cat "$f"; echo; echo "::endgroup::"
           done
           for f in previews/*.html; do
-            sed -i 's#https://docuseal.example.com/stixor/email-logo.png#logo.png#' "$f"
+            sed -i 's#https://docuseal.example.com/stixor/email-header.png#header.png#' "$f"
             google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=500,900 --screenshot="${f%.html}.png" "file://$PWD/$f" 2>/dev/null
           done
 

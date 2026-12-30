@@ -11,18 +11,18 @@
     <meta name="supported-color-schemes" content="light">
     <style></style>
   </head>
-  <body dir="<%= TextUtils.rtl?(body_html) ? 'rtl' : 'auto' %>" style="margin:0;padding:0;background-color:#F5F5F3;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5F5F3;">
+  <body dir="<%= TextUtils.rtl?(body_html) ? 'rtl' : 'auto' %>" style="margin:0;padding:0;background-color:#F5F5F5;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5F5F5;">
       <tr>
         <td align="center" style="padding:28px 14px;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;text-align:start;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#2B2B2B;">
             <tr>
-              <td style="padding:0 0 12px;">
-                <img src="<%= EmailBranding.logo_url(root_url) %>" width="161" height="46" alt="Stixor" style="display:block;border:0;font-size:20px;font-weight:bold;color:#2B2B2B;">
+              <td style="padding:0;">
+                <img src="<%= EmailBranding.header_url(root_url) %>" width="560" alt="Stixor" style="display:block;width:100%;height:auto;border:0;border-radius:8px 8px 0 0;font-size:20px;line-height:40px;font-weight:bold;color:#2B2B2B;">
               </td>
             </tr>
             <tr>
-              <td style="background-color:#FFFFFF;border:1px solid #E2E2DE;border-radius:8px;padding:32px 28px 12px;">
+              <td style="background-color:#FFFFFF;border:1px solid #E2E2E2;border-top:0;border-radius:0 0 8px 8px;padding:32px 28px 12px;">
                 <% if content_for?(:email_heading) %>
                   <p style="margin:0 0 20px;font-size:24px;line-height:31px;font-weight:bold;"><%= content_for(:email_heading) %></p>
                 <% end %>
@@ -30,11 +30,11 @@
               </td>
             </tr>
             <tr>
-              <td style="padding:20px 4px 0;font-size:12px;line-height:19px;color:#475569;">
+              <td style="padding:20px 4px 0;font-size:12px;line-height:19px;color:#5C5C5C;">
                 <% if account_name.present? %>
                   <%= account_name %><br>
                 <% end %>
-                <a href="<%= EmailBranding::WEBSITE_URL %>" style="color:#475569;"><%= URI.parse(EmailBranding::WEBSITE_URL).host %></a>
+                <a href="<%= EmailBranding::WEBSITE_URL %>" style="color:#5C5C5C;"><%= URI.parse(EmailBranding::WEBSITE_URL).host %></a>
                 <% if EmailBranding.attribution? || @current_account&.testing? %>
                   <%= render partial: 'shared/mailer_attribution' %>
                 <% end %>

@@ -25,10 +25,12 @@ Optional environment variables:
 
 | Variable | Default |
 | --- | --- |
-| `EMAIL_LOGO_URL` | the logo in `public/stixor/email-logo.png` |
+| `EMAIL_HEADER_URL` | the header picture in `public/stixor/email-header.png` |
 | `EMAIL_WEBSITE_URL` | `https://stixor.com` |
 | `EMAIL_ATTRIBUTION` | off; `true` shows the DocuSeal line in emails |
 | `SOURCE_CODE_URL` | this branch |
+
+`public/stixor/email-logo.png` is only there for emails sent before the header picture existed.
 
 ## Releasing
 

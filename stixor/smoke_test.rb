@@ -32,7 +32,7 @@ def save_preview(name, mail)
   File.write(File.join(PREVIEW_DIR, "#{name}.html"), html)
   File.write(File.join(PREVIEW_DIR, "#{name}.txt"), "Subject: #{mail.subject}\nTo: #{mail.to.join(', ')}\n\n#{text}")
 
-  check("#{name}: Stixor logo", html.include?('https://docuseal.example.com/stixor/email-logo.png'))
+  check("#{name}: Stixor header", html.include?('https://docuseal.example.com/stixor/email-header.png'))
   check("#{name}: no DocuSeal line", html.exclude?('Sent using') && text.to_s.exclude?('Sent using'))
   check("#{name}: no unfilled placeholders", "#{mail.subject}#{html}#{text}".exclude?('{'))
   check("#{name}: has a plain text version", text.present?)

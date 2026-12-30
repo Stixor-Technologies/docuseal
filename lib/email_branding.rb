@@ -6,18 +6,19 @@
 # branded design: a line holding only a link becomes a button, a line holding only bold text becomes a box,
 # and a line holding only italic text becomes a small note.
 module EmailBranding
-  # The logo has its own light background, so it stays readable in dark mode. Raise the number when the image
-  # changes, because email apps keep old images.
-  LOGO_PATH = '/stixor/email-logo.png?v=2'
+  # The header is one picture, because Gmail's dark mode recolours everything except pictures: a logo on its own
+  # would vanish or need a white box. Give a changed picture a new file name, because sent emails keep using this one.
+  HEADER_PATH = '/stixor/email-header.png'
   WEBSITE_URL = ENV.fetch('EMAIL_WEBSITE_URL', 'https://stixor.com')
   SOURCE_CODE_URL = ENV.fetch('SOURCE_CODE_URL', 'https://github.com/Stixor-Technologies/docuseal/tree/stixor')
 
   CHARCOAL = '#2B2B2B'
-  SLATE = '#475569'
-  IVORY = '#F5F5F3'
+  # Neutral greys: tinted ones turn brown or blue in Gmail's dark mode.
+  GREY = '#5C5C5C'
+  LIGHT_GREY = '#F5F5F5'
 
   TEXT_STYLE = 'margin:0 0 20px;font-size:16px;line-height:25px;overflow-wrap:anywhere;word-break:break-word;'
-  NOTE_STYLE = "margin:0 0 20px;font-size:14px;line-height:22px;color:#{SLATE};".freeze
+  NOTE_STYLE = "margin:0 0 20px;font-size:14px;line-height:22px;color:#{GREY};".freeze
   LINK_STYLE = "color:#{CHARCOAL};text-decoration:underline;word-break:break-word;".freeze
   BUTTON_STYLE = 'display:inline-block;padding:15px 30px;font-size:16px;line-height:20px;font-weight:bold;' \
                  'color:#FFFFFF;text-decoration:none;'
@@ -30,8 +31,8 @@ module EmailBranding
     ENV['EMAIL_ATTRIBUTION'] == 'true'
   end
 
-  def logo_url(root_url)
-    ENV['EMAIL_LOGO_URL'].presence || "#{root_url.to_s.chomp('/')}#{LOGO_PATH}"
+  def header_url(root_url)
+    ENV['EMAIL_HEADER_URL'].presence || "#{root_url.to_s.chomp('/')}#{HEADER_PATH}"
   end
 
   def default_body(key, submitter)
@@ -91,12 +92,12 @@ module EmailBranding
 
   def box_html(node, document_name)
     if document_name.present? && node.text.squish == document_name.to_s.squish
-      label = "<p style=\"margin:0 0 4px;font-size:13px;line-height:18px;color:#{SLATE};\">#{I18n.t('document')}</p>"
+      label = "<p style=\"margin:0 0 4px;font-size:13px;line-height:18px;color:#{GREY};\">#{I18n.t('document')}</p>"
     end
 
     <<~HTML.squish
       <table #{TABLE_ATTRIBUTES} width="100%" style="margin:0 0 20px;"><tr>
-      <td style="background-color:#{IVORY};border-radius:6px;padding:16px 18px;">#{label}
+      <td style="background-color:#{LIGHT_GREY};border-radius:6px;padding:16px 18px;">#{label}
       <p style="margin:0;font-size:16px;line-height:23px;overflow-wrap:anywhere;word-break:break-word;">
       <b>#{node.inner_html(encoding: 'UTF-8')}</b></p>
       </td></tr></table>
