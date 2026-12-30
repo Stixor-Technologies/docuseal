@@ -116,6 +116,9 @@ save_preview('3-signed-copy', copies.first)
   save_preview(name, mails.last)
 end
 
+completed = mails.find { |m| m.subject == 'Completed: Schedule RS-000 (Test & Co)' }
+check('completed notice does not list the viewer as a signer', completed.html_part.decoded.exclude?('viewer@example.com'))
+
 template.update!(preferences: { 'request_email_subject' => 'Custom subject',
                                 'request_email_body' => "Dear client,\n\n[Open it]({submitter.link})\n\nRegards" })
 Rails.application.executor.wrap { SubmitterMailer.invitation_email(first.reload).deliver_now }

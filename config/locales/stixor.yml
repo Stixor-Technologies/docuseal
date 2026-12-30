@@ -5,7 +5,7 @@ en: &en
   email_heading_form: A form is ready for you to complete
   email_heading_view: A document has been shared with you
   email_heading_copy: Your copy of the signed document
-  email_heading_completed: Your document has been signed
+  email_heading_completed: Your document is complete
   email_heading_declined: Your document was declined
   email_heading_verification_code: Your verification code
   email_heading_account_invitation: Set up your account
@@ -13,6 +13,7 @@ en: &en
   you_are_invited_to_sign_a_document: 'Signature requested: {submission.name}'
   you_are_invited_to_view_a_document: 'Shared with you: {submission.name}'
   your_document_copy: 'Signed copy: {submission.name}'
+  template_name_has_been_completed_by_submitters: 'Completed: {submission.name}'
   submitter_invitation_email_sign_body: |
     {sender.name} at {account.name} has sent you this document to review and sign.
 
@@ -54,11 +55,11 @@ en: &en
 
     *Please keep this email for your records. If you have any questions, just reply to it.*
   submitter_completed_email_body: |
-    This document has been completed by {submission.submitters}.
+    Everyone who needed to complete this document has done so.
 
     **{submission.name}**
 
-    [View signed document]({submission.link})
+    [View document]({submission.link})
 
 en-US:
   <<: *en
