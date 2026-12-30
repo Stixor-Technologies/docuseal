@@ -1,0 +1,13 @@
+# The official DocuSeal release plus Stixor's changes. Nothing is compiled, so it builds for any platform.
+ARG DOCUSEAL_VERSION
+FROM docuseal/docuseal:${DOCUSEAL_VERSION}
+
+COPY --chown=docuseal:docuseal app/mailers /app/app/mailers
+COPY --chown=docuseal:docuseal app/views /app/app/views
+COPY --chown=docuseal:docuseal config/locales /app/config/locales
+COPY --chown=docuseal:docuseal lib/email_branding.rb /app/lib/email_branding.rb
+COPY --chown=docuseal:docuseal public/stixor /app/public/stixor
+COPY --chown=docuseal:docuseal STIXOR.md /app/STIXOR.md
+
+LABEL org.opencontainers.image.source="https://github.com/Stixor-Technologies/docuseal"
+LABEL org.opencontainers.image.licenses="AGPL-3.0"

@@ -1,3 +1,4 @@
+<% content_for(:email_heading, t('email_heading_completed')) %>
 <% if @body.present? %>
   <%= render 'custom_content', content: @body, submitter: @submitter %>
 <% else %>

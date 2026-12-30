@@ -1,0 +1,67 @@
+# Stixor wording for outgoing emails. Loaded after i18n.yml, so these win over the DocuSeal defaults.
+en: &en
+  source_code: Source code
+  email_heading_sign: A document is ready for your signature
+  email_heading_form: A form is ready for you to complete
+  email_heading_view: A document has been shared with you
+  email_heading_copy: Your copy of the signed document
+  email_heading_completed: Your document has been signed
+  email_heading_declined: Your document was declined
+  email_heading_verification_code: Your verification code
+  email_heading_account_invitation: Set up your account
+  email_heading_reset_password: Reset your password
+  you_are_invited_to_sign_a_document: 'Signature requested: {submission.name}'
+  you_are_invited_to_view_a_document: 'Shared with you: {submission.name}'
+  your_document_copy: 'Signed copy: {submission.name}'
+  submitter_invitation_email_sign_body: |
+    {sender.name} at {account.name} has sent you this document to review and sign.
+
+    **{submission.name}**
+
+    [Review and sign]({submitter.link})
+
+    *This link is personal to you, so please don't forward this email. If you have any questions, reply to this email and {sender.first_name} will get back to you.*
+  submitter_invitation_email_sign_body_without_sender: |
+    {account.name} has sent you this document to review and sign.
+
+    **{submission.name}**
+
+    [Review and sign]({submitter.link})
+
+    *This link is personal to you, so please don't forward this email. If you have any questions, please reply to this email.*
+  submitter_invitation_email_view_body: |
+    {sender.name} at {account.name} has shared this document with you for information. You don't need to sign it.
+
+    **{submission.name}**
+
+    [View document]({submitter.link})
+
+    *If you have any questions, reply to this email and {sender.first_name} will get back to you.*
+  submitter_invitation_email_view_body_without_sender: |
+    {account.name} has shared this document with you for information. You don't need to sign it.
+
+    **{submission.name}**
+
+    [View document]({submitter.link})
+
+    *If you have any questions, please reply to this email.*
+  submitter_documents_copy_email_body: |
+    Here is your copy of the signed document. It's attached to this email, and you can also open it below.
+
+    **{submission.name}**
+
+    [View signed document]({documents.link})
+
+    *Please keep this email for your records. If you have any questions, just reply to it.*
+  submitter_completed_email_body: |
+    This document has been completed by {submission.submitters}.
+
+    **{submission.name}**
+
+    [View signed document]({submission.link})
+
+en-US:
+  <<: *en
+
+en-GB:
+  <<: *en

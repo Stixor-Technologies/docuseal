@@ -27,6 +27,10 @@ class SubmitterMailer < ApplicationMailer
     @email_config = AccountConfigs.find_for_account(@current_account, AccountConfig::SUBMITTER_INVITATION_EMAIL_KEY)
     @body ||= fetch_config_email_body(@email_config, @submitter)
 
+    if @submitter.with_signature_fields?
+      @body ||= EmailBranding.default_body(:submitter_invitation_email_sign_body, @submitter)
+    end
+
     assign_message_metadata('submitter_invitation', @submitter)
 
     reply_to = build_submitter_reply_to(@submitter, email_config: @email_config)
@@ -65,6 +69,7 @@ class SubmitterMailer < ApplicationMailer
 
     @email_config = AccountConfigs.find_for_account(@current_account, AccountConfig::SUBMITTER_VIEW_INVITATION_EMAIL_KEY)
     @body ||= fetch_config_email_body(@email_config, @submitter)
+    @body ||= EmailBranding.default_body(:submitter_invitation_email_view_body, @submitter)
 
     assign_message_metadata('submitter_view_invitation', @submitter)
 
@@ -107,6 +112,7 @@ class SubmitterMailer < ApplicationMailer
 
     @body = template_preferences['completed_notification_email_body'].presence
     @body ||= fetch_config_email_body(@email_config, @submitter)
+    @body ||= EmailBranding.default_body(:submitter_completed_email_body, @submitter)
 
     assign_message_metadata('submitter_completed', @submitter)
 
@@ -161,6 +167,7 @@ class SubmitterMailer < ApplicationMailer
 
     @body = template_preferences['documents_copy_email_body'].presence
     @body ||= fetch_config_email_body(@email_config, @submitter)
+    @body ||= EmailBranding.default_body(:submitter_documents_copy_email_body, @submitter)
 
     assign_message_metadata('submitter_documents_copy', @submitter)
     reply_to = build_submitter_reply_to(submitter, email_config: @email_config, documents_copy_email: true)
@@ -169,7 +176,7 @@ class SubmitterMailer < ApplicationMailer
 
     I18n.with_locale(@current_account.locale) do
       subject =
-        @subject.present? ? ReplaceEmailVariables.call(@subject, submitter:) : I18n.t(:your_document_copy)
+        ReplaceEmailVariables.call(@subject.presence || I18n.t(:your_document_copy), submitter:)
 
       mail(from: from_address_for_submitter(submitter),
            to: to || @submitter.friendly_name,
@@ -258,15 +265,17 @@ class SubmitterMailer < ApplicationMailer
   end
 
   def build_invite_subject(subject, email_config, submitter)
-    if email_config || subject
-      ReplaceEmailVariables.call(subject || email_config.value['subject'], submitter:)
-    elsif submitter.viewer?
-      I18n.t(:you_are_invited_to_view_a_document)
-    elsif submitter.with_signature_fields?
-      I18n.t(:you_are_invited_to_sign_a_document)
-    else
-      I18n.t(:you_are_invited_to_submit_a_form)
-    end
+    subject ||= email_config.value['subject'] if email_config
+    subject ||=
+      if submitter.viewer?
+        I18n.t(:you_are_invited_to_view_a_document)
+      elsif submitter.with_signature_fields?
+        I18n.t(:you_are_invited_to_sign_a_document)
+      else
+        I18n.t(:you_are_invited_to_submit_a_form)
+      end
+
+    ReplaceEmailVariables.call(subject, submitter:)
   end
 
   def build_submitter_preferences_index(submitter)
